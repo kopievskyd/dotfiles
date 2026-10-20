@@ -35,7 +35,6 @@ cask "figma"
 cask "affinity"
 cask "obsidian"
 cask "gram"
-cask "knockknock"
 
 # Fonts
 cask "font-sf-mono"
