@@ -8,6 +8,7 @@ brew "ripgrep"
 brew "gnupg"
 brew "pinentry-mac"
 brew "diff-so-fancy"
+brew "mas"
 
 # Runtimes
 brew "node"
