@@ -24,17 +24,16 @@ brew "biome"
 
 # Apps
 cask "syncthing-app"
-cask "loop"
+cask "domzilla-caffeine"
+cask "helium-browser"
 cask "transmission"
 cask "pearcleaner"
-cask "iina"
 cask "keepassxc"
 cask "telegram"
 cask "firefox"
 cask "ghostty"
-cask "figma"
 cask "affinity"
-cask "obsidian"
+cask "loop"
 
 # Fonts
 cask "font-sf-mono"
