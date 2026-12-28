@@ -3,7 +3,7 @@ if (( ! ${+_PLUGINS_DIR} )); then
     readonly _PLUGINS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
 fi
 
-# Public function to load a plugin
+# Load plugin
 function plug() {
     emulate -L zsh
 
@@ -33,7 +33,7 @@ function plug() {
     source "$file"
 }
 
-# Public function to update all installed plugins
+# Update all installed plugins
 function plug_update() {
     emulate -L zsh
 
