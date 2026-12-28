@@ -4,5 +4,4 @@ font-thicken = true
 adjust-cell-height = 2
 window-padding-x = 7
 unfocused-split-opacity = 1
-custom-shader = shaders/cursor-smear.glsl
 term = xterm-256color
