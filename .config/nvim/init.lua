@@ -82,6 +82,7 @@ vim.pack.add({
 	"https://github.com/webhooked/kanso.nvim",
 	"https://github.com/kylechui/nvim-surround",
 	"https://github.com/nvim-mini/mini.pairs",
+	"https://github.com/neovim/nvim-lspconfig",
 })
 
 require("nvim-surround").setup()
@@ -99,3 +100,17 @@ require("kanso").setup({
 
 -- Set the colorscheme
 vim.cmd.colorscheme("kanso")
+
+vim.diagnostic.config({
+	severity_sort = true,
+	update_in_insert = true,
+	virtual_text = { prefix = "●" },
+})
+
+vim.lsp.config("*", {
+	on_init = function(client, _)
+		client.server_capabilities.semanticTokensProvider = nil
+	end,
+})
+
+vim.lsp.enable({ "lua_ls" })
