@@ -23,9 +23,8 @@ brew "shfmt"
 brew "biome"
 
 # Apps
-cask "syncthing-app"
 cask "domzilla-caffeine"
-cask "helium-browser"
+cask "syncthing-app"
 cask "transmission"
 cask "pearcleaner"
 cask "keepassxc"
