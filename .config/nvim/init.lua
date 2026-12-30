@@ -108,6 +108,8 @@ require("kanso").setup({
 	overrides = function(colors)
 		local theme = colors.theme
 		return {
+			Pmenu = { fg = theme.ui.pmenu.fg, bg = theme.ui.pmenu.bg },
+			PmenuSbar = { bg = theme.ui.pmenu.bg_sbar },
 			Operator = { fg = theme.syn.operator },
 		}
 	end,
