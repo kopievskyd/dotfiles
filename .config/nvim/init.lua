@@ -22,6 +22,9 @@ opt.shiftround = true
 opt.smartindent = true
 
 -- Completion and search
+opt.autocomplete = true
+opt.complete = "o,."
+opt.completeopt:append("menuone,noinsert")
 opt.wildignore:append({ "*/.git/*" })
 opt.hlsearch = false
 opt.ignorecase = true
