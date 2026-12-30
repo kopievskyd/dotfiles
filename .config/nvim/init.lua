@@ -5,6 +5,10 @@ local g, opt = vim.g, vim.opt
 -- Leader key
 g.mapleader = ","
 
+-- Netrw
+g.netrw_banner = 0
+g.netrw_fastbrowse = 0
+
 -- Disable unused language providers
 g.loaded_python3_provider = 0
 g.loaded_ruby_provider = 0
@@ -85,6 +89,16 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.opt_local.expandtab = true
 	end,
 })
+
+local function toggle_netrw()
+	if vim.bo.filetype ~= "netrw" then
+		vim.cmd.Explore()
+	else
+		vim.cmd.Rexplore()
+	end
+end
+
+vim.keymap.set("n", "<leader>e", toggle_netrw, { desc = "Toggle file explorer" })
 
 -- Load built-in plugins
 vim.cmd.packadd("nvim.undotree")
