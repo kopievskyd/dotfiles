@@ -86,12 +86,17 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Load built-in plugins
+vim.cmd.packadd("nvim.undotree")
+vim.cmd.packadd("nvim.difftool")
+
 -- Add plugins
 vim.pack.add({
 	"https://github.com/webhooked/kanso.nvim",
-	"https://github.com/kylechui/nvim-surround",
 	"https://github.com/nvim-mini/mini.pairs",
+	"https://github.com/kylechui/nvim-surround",
 	"https://github.com/neovim/nvim-lspconfig",
+	"https://github.com/lewis6991/gitsigns.nvim",
 })
 
 -- Setup plugins
