@@ -1,3 +1,5 @@
+---@diagnostic disable: undefined-global
+
 local g, opt = vim.g, vim.opt
 
 -- Leader key
@@ -39,14 +41,17 @@ opt.formatoptions:append("roln")
 opt.iskeyword:append("-")
 
 -- Appearance
-opt.title = true
-opt.titlestring = "%t %h%m%r"
 opt.termguicolors = true
 opt.winborder = "single"
 opt.fillchars = "eob: "
 opt.shortmess:append("WIcC")
+opt.rulerformat = "%P"
 opt.laststatus = 3
 opt.cmdheight = 0
+
+-- Title
+opt.title = true
+opt.titlestring = "%t %h%m%r"
 
 -- Undo and swap files
 opt.undofile = true
@@ -78,6 +83,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Add plugins
 vim.pack.add({
 	"https://github.com/webhooked/kanso.nvim",
 	"https://github.com/kylechui/nvim-surround",
@@ -85,6 +91,7 @@ vim.pack.add({
 	"https://github.com/neovim/nvim-lspconfig",
 })
 
+-- Setup plugins
 require("nvim-surround").setup()
 require("mini.pairs").setup()
 require("kanso").setup({
@@ -98,19 +105,22 @@ require("kanso").setup({
 	end,
 })
 
--- Set the colorscheme
+-- Set colorscheme
 vim.cmd.colorscheme("kanso")
 
+-- Set diagnostic display options
 vim.diagnostic.config({
 	severity_sort = true,
 	update_in_insert = true,
-	virtual_text = { prefix = "●" },
+	virtual_text = true,
 })
 
+-- Disable semantic tokens
 vim.lsp.config("*", {
 	on_init = function(client, _)
 		client.server_capabilities.semanticTokensProvider = nil
 	end,
 })
 
+-- Enable LSP
 vim.lsp.enable({ "lua_ls" })
