@@ -90,6 +90,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Toggle netrw file explorer
 local function toggle_netrw()
 	if vim.bo.filetype ~= "netrw" then
 		vim.cmd.Explore()
