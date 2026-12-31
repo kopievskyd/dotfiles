@@ -1,5 +1,6 @@
 theme = kanso-zen
 font-family = SF Mono
+font-size = 14
 font-thicken = true
 adjust-cell-height = 2
 window-padding-x = 7
